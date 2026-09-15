@@ -1,171 +1,72 @@
 '''
-1.
-Mirror Difference Transaction Verification System(3.5 marks)
-A multinational banking company processes thousands of daily transaction IDs. To detect suspicious patterns and validate system-generated IDs,
- the security software performs a Mirror Difference Verification Test.
-For every entered transaction ID:
+QNO 2: Find the Longest Substring That Appears at Both Ends(3.5 marks)
 
-Reverse the digits of the transaction ID
+Problem Statement Given a string S, find the longest substring that
+appears both as a prefix (beginning) and as a suffix (ending) of the
+string.
 
-Find the absolute difference between the original ID and the reversed ID
+The prefix and suffix must not be equal to the entire string itself. If
+multiple such substrings exist, return the longest one. If no such
+substring exists, print “Not Found”.
 
+Note: The prefix and suffix may overlap.
 
-Count the total number of digits in the difference
+Input Format - A single line containing the string S.
 
+Output Format - Print the longest substring that appears as both a
+prefix and a suffix. - If no such substring exists, print: Not Found
 
-Apply the following conditions using if-elif-else:
+Constraints 1 ≤ |S| ≤ 100000 S consists of lowercase English letters
+only.
 
-If the difference is 0, print Perfect Match
+Examples
 
+1)  Input: ababcab Output: ab
 
-Else if the difference is divisible by 9, print Verified
+2)  Input: level Output: l
 
+3)  Input: abcabc Output: abc
 
-Else print Rejected
+4)  Input: abcdef Output: Not Found
 
+5)  Input: aaaa Output: aaa
 
-Write a program to automate this verification process using loops and conditional statements.
-Input:
-4215
-Output:
-Reverse = 5124Difference = 909Digits = 3Verified
-Input:
-1221
-Output:
-Reverse = 1221Difference = 0Digits = 1Perfect Match
-Input:
-1234
-Output:
-Reverse = 4321Difference = 3087Digits = 4Verified
+Sample Test Cases
 
+1)  Input: banana Output: Not Found
 
+2)  Input: abcdabc Output: abc
 
-n=int(input("Enter the number"))
-temp=n
-rev=0
-while n>0:
-    d=n%10
-    rev=rev*10+d
-    n=n//10
+3)  Input: xyzxyz Output: xyz
 
-diff=temp-rev
-diff=abs(diff)
-print("Difference :",diff)
-c=0
-while diff>0:
-   d=diff%10
-   c=c+1
-   diff=diff//10
-   
-
-print("reverse :",rev)
-if diff%9==0:
-    print(c," ","verified")
-elif diff==0:
-    print(c,"perfect match")
-
-
-2.
-Step Difference Number Analyzer(3.5 marks)
-
-A mathematics research center studies hidden patterns inside numbers.
-For every entered number, the system compares adjacent digits step by step.
-
-Write a program to:
-
-Find the absolute difference between every pair of adjacent digits
-Display all step differences
-Find the sum of all step differences
-Find the largest step difference
-If the sum of step differences is divisible by the number of digits, print Balanced Number
-Otherwise print Unbalanced Number
-
-Use loops wherever required.
-
-Input:
-57294
-Output:
-Step Differences: 2 5 7 5
-Sum = 19
-Largest = 7
-Unbalanced Number
-
-
-n=input("Enter number")
-sum=0
-temp=int(n)
-lar=0
-for i in range(1,len(n)):
-    res=abs(int(n[i])-int(n[i-1]))
-    if res>lar:
-        lar=res
-    sum=sum+res
-    print(res,end="")
-
-c=0
-while temp>0:
-    d=temp%10
-    c=c+1
-    temp=temp//10
-
-print("sum :",sum)
-print("Largest :",lar)
-
-if sum%c==0:
-    print("balanced number")
-else:
-    print("unbalanced number")
- 
+4)  Input: ababab Output: abab
 
 
 
-3.
-Reverse Sentence + Reverse Each Word(3 marks)
+6)  Input: a Output: Not Found
 
-Secret Military Communication Decoder
-A defense organization stores highly confidential messages in encrypted form.
-To decode the message:
+7)  Input: aaaaaa Output: aaaaa
 
-1. Reverse the entire sentence.
-2. Reverse every individual word.
-3. Store the final result back into the original string variable.
+8)  Input: racecar Output: r
 
-You must use the split() method.
-Input:
+9)  Input: abababab Output: ababab
 
-
-Python is powerful
-
-
-Output:
-
-
-lufrewop si nohtyP
-
+10) Input: abcab Output: ab
 
 '''
 
-n=input("Enter the string")
-words=n.split()
-i=0
+
+s=input("Enter string : ")
+max=""
 res=""
-while i<len(words):
-    w=words[i]
-
-    res=" "+w[::-1]+res
-    i+=1
-
-print(res)
-
-
-     
-     
-    
-
-   
-
-
-
-
- 
-    
+for i in range(len(s)):
+    for j in range(i+1,len(s)):
+        sub=(s[i:j])
+        if len(sub)>len(max):
+            max=sub
+            if s.startswith(sub) and s.endswith(sub):
+                res=sub
+if res=="":
+    print("not found")
+else:
+    print(res)
