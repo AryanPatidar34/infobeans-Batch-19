@@ -1,0 +1,177 @@
+mysql> create database assignment13october ;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use assignment13october;
+Database changed
+mysql> create table student(id int,name varchar(50),age int,gender varchar(10),address varchar(100),phone varchar(15),email varchar(100));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into student values(1,"niteen",21,"Male","Dewas",0987654,"niteenmandloi1@gmal.com");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(2,"Aman",22,"Male","indore",01234523,"aman1@gmal.com"),(3, "Rahul", 23, "Male", "Dewas", "87654321", "rahul3@gmail.com"),(4, "Neha", 20, "Female", "Ujjain", "76543210", "neha4@gmail.com"),(5, "Rohit", 24, "Male", "Indore", "65432109", "rohit5@gmail.com");
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from student;
++------+--------+------+--------+---------+----------+-------------------------+
+| id   | name   | age  | gender | address | phone    | email                   |
++------+--------+------+--------+---------+----------+-------------------------+
+|    1 | niteen |   21 | Male   | Dewas   | 987654   | niteenmandloi1@gmal.com |
+|    2 | Aman   |   22 | Male   | indore  | 1234523  | aman1@gmal.com          |
+|    3 | Rahul  |   23 | Male   | Dewas   | 87654321 | rahul3@gmail.com        |
+|    4 | Neha   |   20 | Female | Ujjain  | 76543210 | neha4@gmail.com         |
+|    5 | Rohit  |   24 | Male   | Indore  | 65432109 | rohit5@gmail.com        |
++------+--------+------+--------+---------+----------+-------------------------+
+5 rows in set (0.00 sec)
+
+mysql> create table books(book_id INT,title VARCHAR(150),author VARCHAR(100),genre VARCHAR(50),publication_year INT,price DECIMAL(6,2),publisher VARCHAR(100));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into books values(b101,"the way is too long","Niteen mandloi","Fiction",2025,234.32,"Penguine");
+ERROR 1054 (42S22): Unknown column 'b101' in 'field list'
+mysql> insert into books values(1234,"the way is too long","Niteen mandloi","Fiction",2025,234.32,"Penguine");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into books values((1235, "The Lost Kingdom", "Aman Sharma", "Adventure", 2024, 399.50, "Oxford"),(1236, "Beyond the Stars", "Priya Verma", "Sci-Fi", 2023, 299.99, "Penguin"),(1238, "Wings of Freedom", "Neha Joshi", "Biography", 2025, 350.75, "Pearson"));
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> insert into books values(1235, "The Lost Kingdom", "Aman Sharma", "Adventure", 2024, 399.50, "Oxford"),(1236, "Beyond the Stars", "Priya Verma", "Sci-Fi", 2023, 299.99, "Penguin"),(1238, "Wings of Freedom", "Neha Joshi", "Biography", 2025, 350.75, "Pearson");
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from books;
++---------+---------------------+----------------+-----------+------------------+--------+-----------+
+| book_id | title               | author         | genre     | publication_year | price  | publisher |
++---------+---------------------+----------------+-----------+------------------+--------+-----------+
+|    1234 | the way is too long | Niteen mandloi | Fiction   |             2025 | 234.32 | Penguine  |
+|    1235 | The Lost Kingdom    | Aman Sharma    | Adventure |             2024 | 399.50 | Oxford    |
+|    1236 | Beyond the Stars    | Priya Verma    | Sci-Fi    |             2023 | 299.99 | Penguin   |
+|    1238 | Wings of Freedom    | Neha Joshi     | Biography |             2025 | 350.75 | Pearson   |
++---------+---------------------+----------------+-----------+------------------+--------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> alter table student add column dob date;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------+--------------+------+-----+---------+-------+
+| Field   | Type         | Null | Key | Default | Extra |
++---------+--------------+------+-----+---------+-------+
+| id      | int          | YES  |     | NULL    |       |
+| name    | varchar(50)  | YES  |     | NULL    |       |
+| age     | int          | YES  |     | NULL    |       |
+| gender  | varchar(10)  | YES  |     | NULL    |       |
+| address | varchar(100) | YES  |     | NULL    |       |
+| phone   | varchar(15)  | YES  |     | NULL    |       |
+| email   | varchar(100) | YES  |     | NULL    |       |
+| dob     | date         | YES  |     | NULL    |       |
++---------+--------------+------+-----+---------+-------+
+8 rows in set (0.01 sec)
+
+mysql> alter table student change column phone mobile_number varchar(15);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| id            | int          | YES  |     | NULL    |       |
+| name          | varchar(50)  | YES  |     | NULL    |       |
+| age           | int          | YES  |     | NULL    |       |
+| gender        | varchar(10)  | YES  |     | NULL    |       |
+| address       | varchar(100) | YES  |     | NULL    |       |
+| mobile_number | varchar(15)  | YES  |     | NULL    |       |
+| email         | varchar(100) | YES  |     | NULL    |       |
+| dob           | date         | YES  |     | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table student modify column age smallint;
+Query OK, 5 rows affected (0.08 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| id            | int          | YES  |     | NULL    |       |
+| name          | varchar(50)  | YES  |     | NULL    |       |
+| age           | smallint     | YES  |     | NULL    |       |
+| gender        | varchar(10)  | YES  |     | NULL    |       |
+| address       | varchar(100) | YES  |     | NULL    |       |
+| mobile_number | varchar(15)  | YES  |     | NULL    |       |
+| email         | varchar(100) | YES  |     | NULL    |       |
+| dob           | date         | YES  |     | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table student drop column email;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| id            | int          | YES  |     | NULL    |       |
+| name          | varchar(50)  | YES  |     | NULL    |       |
+| age           | smallint     | YES  |     | NULL    |       |
+| gender        | varchar(10)  | YES  |     | NULL    |       |
+| address       | varchar(100) | YES  |     | NULL    |       |
+| mobile_number | varchar(15)  | YES  |     | NULL    |       |
+| dob           | date         | YES  |     | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> rename table books to library_books;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> truncate tabe student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'student' at line 1
+mysql> truncate table student;
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc student;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| id            | int          | YES  |     | NULL    |       |
+| name          | varchar(50)  | YES  |     | NULL    |       |
+| age           | smallint     | YES  |     | NULL    |       |
+| gender        | varchar(10)  | YES  |     | NULL    |       |
+| address       | varchar(100) | YES  |     | NULL    |       |
+| mobile_number | varchar(15)  | YES  |     | NULL    |       |
+| dob           | date         | YES  |     | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+7 rows in set (0.01 sec)
+
+mysql> select * from student;
+Empty set (0.00 sec)
+
+mysql> drop table library_books;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc library_books;
+ERROR 1146 (42S02): Table 'assignment13october.library_books' doesn't exist
+
+
+mysql> drop table library_books;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc library_books;
+ERROR 1146 (42S02): Table 'assignment13october.library_books' doesn't exist
+mysql> create table products(product_id INT,product_name VARCHAR(100),category VARCHAR(50),price DECIMAL(7,2),stock_quantity INT,supplier_name VARCHAR(100),manufacture_date DATE,expiry_date DATE);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into products values(1, 'Milk', 'Dairy', 60.00, 50, 'Amul', '2026-01-10', '2026-01-20'),(2, 'Laptop', 'Electronics', 55000.00, 10, 'Dell', '2025-12-15', NULL),(3, 'Bread', 'Bakery', 40.00, 30, 'Britannia', '2026-02-01', '2026-02-07'),(4, 'Notebook', 'Stationery', 80.00, 100, 'Classmate', '2025-11-20', NULL);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> create table employee(emp_id INT,emp_name VARCHAR(100),gender VARCHAR(10),dob DATE,department VARCHAR(100),position VARCHAR(100),salary DECIMAL(8,2),joining_date DATE,phone VARCHAR(15));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into employee values(1, 'Aman Sharma', 'Male', '2000-05-15', 'IT', 'Software Developer', 45000.00, '2024-06-10', '9876543210'),(2, 'Priya Verma', 'Female', '1999-08-22', 'HR', 'HR Executive', 35000.00, '2023-09-15', '9876543211');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
